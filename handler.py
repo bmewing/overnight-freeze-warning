@@ -1,5 +1,5 @@
 import os
-from functions import overnight_freezing, send_text
+from functions import overnight_low, send_text
 
 API_KEY = os.environ['weather_key']
 auth_token = os.environ['twilio_auth_token']
@@ -9,7 +9,8 @@ lon = os.environ['lon']
 
 
 def check_weather(event, context):
-    ofw = overnight_freezing(key=API_KEY, lat=lat, lon=lon)
-    if ofw:
-        send_text(account_sid=account_sid, auth_token=auth_token)
+    low = overnight_low(key=API_KEY, lat=lat, lon=lon)
+    if low is not None:
+        send_text(account_sid=account_sid, auth_token=auth_token,
+                  body=f"Tonight's low is expected to be {low:.0f}°F.")
     return 0

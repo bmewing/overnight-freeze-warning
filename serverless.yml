@@ -14,12 +14,14 @@ provider:
     weather_key: ${env:weather_key}
     twilio_auth_token: ${env:twilio_auth_token}
     twilio_account_sid: ${env:twilio_account_sid}
+    lat: ${env:lat}
+    lon: ${env:lon}
 
 functions:
   overnight-freeze-warning:
     handler: handler.check_weather
     events:
-      - schedule: cron(0 17 * * ? *)
+      - schedule: cron(0 16 * * ? *)
 
 custom:
   pythonRequirements:
